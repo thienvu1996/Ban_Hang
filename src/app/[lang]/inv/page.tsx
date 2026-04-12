@@ -6,8 +6,8 @@ import { getDictionary, Locale } from '@/app/[lang]/dictionaries'
 export const metadata = { title: 'Tồn kho (INV) | Ban Hàng Restaurant' }
 
 export default async function InventoryPage({ params, searchParams }: {
-  params: { lang: string }
-  searchParams: { warehouse?: string; category?: string; search?: string }
+  params: Promise<{ lang: string }>
+  searchParams: Promise<{ warehouse?: string; category?: string; search?: string }>
 }) {
   const { lang } = await params
   const { warehouse, category, search } = await searchParams

@@ -116,7 +116,7 @@ export default function ProfileForm({ employee, authEmail, authId, lang, dict }:
       chucvu: form.chucvu || null, chinhanh: form.chinhanh || null,
       trinhdo: form.trinhdo || null, chuyennganh: form.chuyennganh || null,
       avatar_url: form.avatar_url || null,
-      personstatus: form.personstatus !== undefined && form.personstatus !== '' ? Number(form.personstatus) : 1,
+      personstatus: (form.personstatus !== undefined && form.personstatus !== null) ? Number(form.personstatus) : 1,
     }
     try {
       // Nếu bản ghi đã tồn tại (tìm thấy từ DB): UPDATE. Nếu không: INSERT
@@ -269,6 +269,5 @@ export default function ProfileForm({ employee, authEmail, authId, lang, dict }:
           </button>
         </div>
       </div>
-    </div>
-  )
+    )
 }

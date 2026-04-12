@@ -11,8 +11,8 @@ export default async function EmployeesPage({
   params,
   searchParams,
 }: {
-  params: { lang: string }
-  searchParams: { q?: string; phongban?: string; status?: string; page?: string }
+  params: Promise<{ lang: string }>;
+  searchParams: Promise<{ q?: string; phongban?: string; status?: string; page?: string }>;
 }) {
   const { lang } = await params
   const { q, phongban, status, page: pageStr } = await searchParams

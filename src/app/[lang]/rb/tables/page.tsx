@@ -7,7 +7,7 @@ import TableStatusToggle from '@/components/rb/TableStatusToggle'
 
 export const metadata = { title: 'Sơ Đồ Bàn | Ban Hàng ERP' }
 
-export default async function TablesPage({ params }: { params: { lang: string } }) {
+export default async function TablesPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const dict = await getDictionary(lang as Locale)
   const { user, supabase } = await getAuthenticatedUser()
@@ -31,7 +31,7 @@ export default async function TablesPage({ params }: { params: { lang: string } 
     .not('tableid', 'is', null)
 
   // Map bàn → reservation hiện tại
-  const tableResMap: Record<string, typeof activeRes[0]> = {}
+  const tableResMap: Record<string, any> = {}
   activeRes?.forEach(r => {
     if (r.tableid) tableResMap[r.tableid] = r
   })
@@ -49,15 +49,6 @@ export default async function TablesPage({ params }: { params: { lang: string } 
     <div className="min-h-screen bg-background text-foreground transition-colors">
       <Navbar dict={dict} userEmail={user.email} />
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-8 space-y-6">
-
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs text-gray-500 font-bold uppercase tracking-tight">
-          <Link href={`/${lang}/dashboard`} className="hover:text-amber-500 transition-colors">Dashboard</Link>
-          <span className="text-gray-700">›</span>
-          <Link href={`/${lang}/rb`} className="hover:text-amber-500 transition-colors">Nhà hàng</Link>
-          <span className="text-gray-700">›</span>
-          <span>Sơ đồ bàn</span>
-        </div>
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

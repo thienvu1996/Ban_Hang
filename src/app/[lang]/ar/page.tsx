@@ -5,7 +5,7 @@ import { getDictionary, Locale } from '@/app/[lang]/dictionaries'
 
 export const metadata = { title: 'Bán hàng (AR) | Ban Hàng Restaurant' }
 
-export default async function ARPage({ params }: { params: { lang: string } }) {
+export default async function ARPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const dict = await getDictionary(lang as Locale)
   const d = dict.ar

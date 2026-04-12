@@ -11,7 +11,7 @@ export const metadata = {
 
 interface StatCard { label: string; value: string | number; icon: React.ReactNode; color: string; href: string; sub?: string }
 
-export default async function DashboardPage({ params }: { params: { lang: string } }) {
+export default async function DashboardPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const dict = await getDictionary(lang as Locale)
   const d = dict.dashboard
