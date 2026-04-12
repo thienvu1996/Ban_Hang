@@ -3,17 +3,16 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export const createClient = (cookieStore: Awaited<ReturnType<typeof cookies>>) => {
   if (!supabaseUrl || !supabaseKey) {
-    console.error('❌ Supabase environment variables are missing!')
-    // Return a dummy client or throw a more descriptive error if needed
+    console.error('❌ CRITICAL: Supabase URL or Key is missing from Environment Variables!')
   }
 
   return createServerClient(
-    supabaseUrl || '',
-    supabaseKey || '',
+    supabaseUrl || 'https://placeholder.supabase.co', // Use placeholder to avoid crash during compile/init
+    supabaseKey || 'placeholder',
     {
       cookies: {
         getAll() {
