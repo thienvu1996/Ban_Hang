@@ -8,7 +8,7 @@ export const metadata = {
   description: 'Xem và cập nhật thông tin hồ sơ nhân viên',
 }
 
-export default async function ProfilePage({ params }: { params: { lang: string } }) {
+export default async function ProfilePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const dict = await getDictionary(lang as Locale)
 

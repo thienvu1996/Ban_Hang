@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { getDictionary, Locale } from '@/app/[lang]/dictionaries'
 import { createClient } from '@/utils/supabase/server'
 
-export async function generateMetadata({ params }: { params: { lang: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const dict = await getDictionary(lang as Locale)
   return {
@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: { lang: string } })
   }
 }
 
-export default async function StorePage({ params }: { params: { lang: string } }) {
+export default async function StorePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
   const dict = await getDictionary(lang as Locale)
   const d = dict.store
